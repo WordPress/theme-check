@@ -46,10 +46,10 @@ class Customizer_Check implements themecheck {
 						 *
 						 * Note: The delimiter in the below regex using $match MUST be a special regex character per preg_quote().
 						 */
-						$ret           = false;
-						$match         = preg_split( '/,/', $match );
-						$grep          = tc_preg( '!' . preg_quote( $match[0], '!' ) . '!', $file_path );
-						$grep          = preg_split( '/,/', $grep );
+						$ret   = false;
+						$match = preg_split( '/,/', $match );
+						$grep  = tc_preg( '!' . preg_quote( $match[0], '!' ) . '!', $file_path );
+
 						$this->error[] = sprintf(
 							'<span class="tc-lead tc-required">%s</span>: %s %s',
 							__( 'REQUIRED', 'theme-check' ),
@@ -58,15 +58,15 @@ class Customizer_Check implements themecheck {
 								'<strong>' . $match[0] . '</strong>',
 								'<strong>' . tc_filename( $file_path ) . '</strong>'
 							),
-							$grep[0]
+							$grep
 						);
 					} else {
 						// There's a callback, check that no empty parameter is passed.
 						if ( preg_match( '/[\'"](?:sanitize_callback|sanitize_js_callback)[\'"]\s*=>\s*[\'"]\s*[\'"]/', $match ) ) {
-							$ret           = false;
-							$match         = preg_split( '/,/', $match );
-							$grep          = tc_preg( '/[\'"](?:sanitize_callback|sanitize_js_callback)[\'"]\s*=>\s*[\'"]\s*[\'"]/', $file_path );
-							$grep          = preg_split( '/,/', $grep );
+							$ret   = false;
+							$match = preg_split( '/,/', $match );
+							$grep  = tc_preg( '/[\'"](?:sanitize_callback|sanitize_js_callback)[\'"]\s*=>\s*[\'"]\s*[\'"]/', $file_path );
+
 							$this->error[] = sprintf(
 								'<span class="tc-lead tc-required">%s</span>: %s %s',
 								__( 'REQUIRED', 'theme-check' ),
@@ -75,7 +75,7 @@ class Customizer_Check implements themecheck {
 									'<strong>' . $match[0] . '</strong>',
 									'<strong>' . tc_filename( $file_path ) . '</strong>'
 								),
-								$grep[0]
+								$grep
 							);
 						}
 					}
