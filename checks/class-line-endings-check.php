@@ -27,7 +27,7 @@ class Line_Endings_Check implements themecheck {
 		$ret = true;
 		foreach ( $php_files as $php_key => $phpfile ) {
 			if ( preg_match( "/\r\n/", $phpfile ) ) {
-				if ( preg_match( "/[^\r]\n/", $phpfile ) ) {
+				if ( preg_match( "/(?<!\r)\n/", $phpfile ) ) {
 					$filename      = tc_filename( $php_key );
 					$this->error[] = sprintf(
 						'<span class="tc-lead tc-required">%s</span>: %s',
@@ -43,7 +43,7 @@ class Line_Endings_Check implements themecheck {
 		}
 		foreach ( $css_files as $css_key => $cssfile ) {
 			if ( preg_match( "/\r\n/", $cssfile ) ) {
-				if ( preg_match( "/[^\r]\n/", $cssfile ) ) {
+				if ( preg_match( "/(?<!\r)\n/", $cssfile ) ) {
 					$filename      = tc_filename( $css_key );
 					$this->error[] = sprintf(
 						'<span class="tc-lead tc-required">%s</span>: %s',
@@ -61,7 +61,7 @@ class Line_Endings_Check implements themecheck {
 			$e = pathinfo( $oth_key );
 			if ( isset( $e['extension'] ) && in_array( $e['extension'], array( 'txt', 'js' ) ) ) {
 				if ( preg_match( "/\r\n/", $othfile ) ) {
-					if ( preg_match( "/[^\r]\n/", $othfile ) ) {
+					if ( preg_match( "/(?<!\r)\n/", $othfile ) ) {
 						$filename      = tc_filename( $oth_key );
 						$this->error[] = sprintf(
 							'<span class="tc-lead tc-required">%s</span>: %s',
