@@ -352,8 +352,10 @@ function tc_is_other_file_in_dev_directory( $filename ) {
 			'vendor',
 		)
 	);
+	// Match whole directory names inside the theme, not the install path.
+	$relative_path = tc_filename( $filename );
 	foreach ( $dev_dirs as $dev_dir ) {
-		if ( strpos( $filename, $dev_dir ) ) {
+		if ( preg_match( '#(^|/)' . preg_quote( $dev_dir, '#' ) . '/#', $relative_path ) ) {
 			$skip = true;
 			break;
 		}
