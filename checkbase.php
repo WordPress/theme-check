@@ -197,7 +197,7 @@ function tc_preg( $preg, $file ) {
 	$error      = '';
 	foreach ( $lines as $this_line ) {
 		if ( preg_match( $preg, $this_line, $matches ) ) {
-			$error     = $matches[0];
+			$error     = str_replace( '"', "'", $matches[0] );
 			$this_line = str_replace( '"', "'", $this_line );
 			$error     = ltrim( $error );
 			$pre       = '';
