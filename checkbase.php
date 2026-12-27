@@ -55,7 +55,7 @@ function run_themechecks_against_theme( $theme, $theme_slug ) {
 	$php   = array();
 	$css   = array();
 	$other = array();
-	foreach ( $files as $filename ) {
+	foreach ( $files as $relative_path => $filename ) {
 		if ( tc_is_php_file( $filename ) ) {
 			$php[ $filename ] = file_get_contents( $filename );
 			$php[ $filename ] = tc_strip_comments( $php[ $filename ] );
@@ -65,7 +65,7 @@ function run_themechecks_against_theme( $theme, $theme_slug ) {
 			// In local development it might be useful to skip other files
 			// (non .php or .css files) in dev directories.
 			if ( apply_filters( 'tc_skip_development_directories', false ) ) {
-				if ( tc_is_other_file_in_dev_directory( $filename ) ) {
+				if ( tc_is_other_file_in_dev_directory( $filename, $relative_path ) ) {
 					continue;
 				}
 			}
@@ -338,10 +338,12 @@ function tc_is_php_file( $filename ) {
 /**
  * Used to allow some directories to be skipped during development.
  *
- * @param  string $filename a filename/path.
+ * @param  string      $filename      A filename/path.
+ * @param  string|null $relative_path The path relative to the theme, if known. Defaults to the
+ *                                    path that tc_filename() works out for the file.
  * @return boolean
  */
-function tc_is_other_file_in_dev_directory( $filename ) {
+function tc_is_other_file_in_dev_directory( $filename, $relative_path = null ) {
 	$skip = false;
 	// Filterable List of dirs that you may want to skip other files in during
 	// development.
@@ -352,8 +354,12 @@ function tc_is_other_file_in_dev_directory( $filename ) {
 			'vendor',
 		)
 	);
+	// Match whole directory names inside the theme, not the install path.
+	if ( ! is_string( $relative_path ) ) {
+		$relative_path = tc_filename( $filename );
+	}
 	foreach ( $dev_dirs as $dev_dir ) {
-		if ( strpos( $filename, $dev_dir ) ) {
+		if ( preg_match( '#(^|/)' . preg_quote( $dev_dir, '#' ) . '/#', $relative_path ) ) {
 			$skip = true;
 			break;
 		}
