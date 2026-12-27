@@ -139,7 +139,7 @@ class Style_Tags_Check implements themecheck {
 					'<span class="tc-lead tc-info">%s</span>: %s %s',
 					__( 'INFO', 'theme-check' ),
 					sprintf(
-						__( 'A maximum of 3 subject tags are allowed. The theme has %1$u subjects tags ( %2$s ). Please remove the subject tags, which do not directly apply to the theme.', 'theme-check' ),
+						__( 'A maximum of 3 subject tags are allowed. The theme has %1$u subject tags ( %2$s ). Please remove the subject tags, which do not directly apply to the theme.', 'theme-check' ),
 						$subject_tags_count,
 						'<strong>' . rtrim( $subject_tags_name, ', ' ) . '</strong>'
 					),
